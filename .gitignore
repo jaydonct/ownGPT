@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.java-tmp/
+.sites-runtime/
+.supergpt-sdk/
+*.local
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Generated in CI from public/app-icon.svg
+src-tauri/icons/*.png
+src-tauri/icons/*.ico
+src-tauri/icons/*.icns
+src-tauri/gen/android/
