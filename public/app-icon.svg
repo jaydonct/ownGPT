@@ -1,1 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><rect width="1024" height="1024" rx="225" fill="#000"/><rect x="28" y="28" width="968" height="968" rx="205" fill="none" stroke="#2f7bff" stroke-width="14"/><text x="512" y="700" font-family="Arial,Helvetica,sans-serif" font-size="560" font-weight="700" fill="#fff" text-anchor="middle">o</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#5ea2ff"/><stop offset=".55" stop-color="#2f7bff"/><stop offset="1" stop-color="#7c5cff"/>
+</linearGradient></defs>
+<rect width="1024" height="1024" rx="225" fill="#000"/>
+<g fill="none" stroke="url(#g)" stroke-width="86" stroke-linejoin="round">
+<polygon points="512,214 770,363 770,661 512,810 254,661 254,363"/>
+<polygon points="603,354 694,512 603,670 421,670 330,512 421,354"/>
+</g>
+<g stroke="#000" stroke-width="96" stroke-linecap="butt">
+<line x1="492" y1="214" x2="532" y2="214"/>
+<line x1="694" y1="495" x2="694" y2="529"/>
+<line x1="780" y1="644" x2="760" y2="678"/>
+<line x1="436" y1="678" x2="406" y2="661"/>
+<line x1="264" y1="678" x2="244" y2="644"/>
+<line x1="406" y1="363" x2="436" y2="346"/>
+</g></svg>
