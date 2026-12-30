@@ -1,10 +1,8 @@
 name: Release builds
 
+# Manual only until the release config is restored.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    tags: ['v*']
 
 permissions:
   contents: write
