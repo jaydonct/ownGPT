@@ -13,14 +13,14 @@ Date: 2026-10-18. Scope: mobile source and browser preview; desktop layout uncha
 
 ## Typography inventory
 
-All sizes below are CSS px, with normal text at weight 400. Home, sidebar, search, Settings root and Custom Endpoint were inspected through computed styles in the browser. Other entries were reviewed in mobile CSS. The font family resolves to bundled **ownGPT Roboto**, independent of the Windows desktop font stack.
+All sizes below are CSS px, with normal text at weight 400. Home, sidebar, search, Settings root and Custom Endpoint were inspected through computed styles in the browser. Other entries were reviewed in mobile CSS. The font family resolves to bundled **SuperGPT Roboto**, independent of the Windows desktop font stack.
 
 | Area | Size / line height | Weight | Status |
 | --- | --- | --- | --- |
 | Home Chat / Work | 14 / 20 | 400 | Existing capture-based geometry retained |
 | Home suggestions | 18 / 25 | 400 | Browser measured |
 | Composer | 18 / 28 | 400 | Browser measured; first-focus behavior unchanged |
-| Sidebar brand | 22 / 28 | 600 | Browser measured; ownGPT branding retained |
+| Sidebar brand | 22 / 28 | 600 | Browser measured; SuperGPT branding retained |
 | Sidebar menu, section headings | 18 / 24 | 600 | Browser measured |
 | Sidebar chat titles | 18 / 24 | 400 | Browser measured; 49 px rows, truncation preserved |
 | Sidebar Obrolan | 18 / 24 | 500 | Browser measured; 49 px button |

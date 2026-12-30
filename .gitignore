@@ -9,9 +9,11 @@ dist/
 !.env.example
 *.pem
 *.key
-
-# Generated in CI from public/app-icon.svg
-src-tauri/icons/*.png
-src-tauri/icons/*.ico
-src-tauri/icons/*.icns
-src-tauri/gen/android/
+*.jks
+*.keystore
+*.p12
+*.pfx
+keystore.properties
+release-signing.properties
+release.properties
+signing.properties

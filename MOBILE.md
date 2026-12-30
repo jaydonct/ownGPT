@@ -1,4 +1,4 @@
-# ownGPT mobile — Android & iOS
+# SuperGPT mobile — Android & iOS
 
 The native mobile app now renders **`src/mobile/MobileApp.tsx`** and **`src/mobile/mobile.css`**, independently of the desktop shell. Endpoint profiles, native HTTP, streaming, rich text, preferences, file storage and history formats remain shared. Conversation state is in `src/lib/useMobileConversation.ts`. The older `src/App.tsx` prototype is not used. The visual viewport resizes the shell when the keyboard opens; safe-area insets are respected.
 
@@ -20,7 +20,7 @@ The measured home styles live in `src/mobile/home.css`; the header, composer and
 
 Mobile uses the freely licensed [Roboto variable font from Google Fonts](https://github.com/google/fonts/tree/main/ofl/roboto) so Windows preview and Android use the same label metrics. Its OFL is bundled alongside the font in `public/fonts/`. The mobile temporary-chat and microphone silhouettes are local reference drawings; desktop SDK icons are unchanged. APK inspection confirms `g5r.l` renders `TempChatIcon` at 24 (`ev_cc9589bc1f565509223ad062b8101f06f6bf97dcd901642193f7277fa8b28560`). No APK font or vector source is copied.
 
-Temporary home hides Chat/Work and shows the landing text, Learn more and Personalization controls. The sheet independently controls saved local memory and custom instructions for that temporary conversation; it does not alter global preferences or persist the temporary conversation. Work and temporary home use an inactive send arrow while empty. Work still uses the existing chat transport. Suggestions show this client's own prompt starters, and branding remains ownGPT rather than copying private reference conversations.
+Temporary home hides Chat/Work and shows the landing text, Learn more and Personalization controls. The sheet independently controls saved local memory and custom instructions for that temporary conversation; it does not alter global preferences or persist the temporary conversation. Work and temporary home use an inactive send arrow while empty. Work still uses the existing chat transport. Suggestions show this client's own prompt starters, and branding remains SuperGPT rather than copying private reference conversations.
 
 Model selection stays available in Settings rather than adding an extra line beneath the reference composer. The Android keyboard itself is supplied by the OS; it is not drawn by the app. Browser checks at 390 × 813 and 390 × 476 verify the home geometry, first/repeated focus, multiline growth and collapse, Work and Temporary chat. The keyboard viewport is a browser resize, not a real Android keyboard test. Native keyboard timing, OS insets, exact native glyph rasterization and full pixel parity remain device checks.
 
@@ -61,19 +61,19 @@ npm ci
 npm run android:build
 ```
 
-`android:build` creates an ARM64 **debug-signed APK for installation and testing**, not a Play Store release. The debug application ID is `id.owngpt.client.debug`. Android signing keys and SDK caches stay outside source control. Output is under `src-tauri/gen/android/app/build/outputs/apk/`.
+`android:build` creates an ARM64 **debug-signed APK for installation and testing**, not a Play Store release. The debug application ID is `id.sakelar.client.debug`. Android signing keys and SDK caches stay outside source control. Output is under `src-tauri/gen/android/app/build/outputs/apk/`.
 
 For a production build, configure your own release signing key, remove the debug flag, and use the Tauri Android build options. Keep the signing key backed up outside the repository: future updates must use the same signing identity. Do not distribute a debug APK as a signed store release.
 
 The Android project is already initialized. Use `npm run android:init` only when deliberately regenerating it, then reapply any project-specific Gradle changes. The checked-in project pins SDK 36, Android Gradle Plugin 8.11.1 and Gradle 8.13.
 
-The generated Android project is checked in without build outputs, local SDK paths or signing secrets. Its launcher icons come from the transparent ownGPT logo. No desktop runtime resources are bundled.
+The generated Android project is checked in without build outputs, local SDK paths or signing secrets. Its launcher icons come from the transparent SuperGPT logo. No desktop runtime resources are bundled.
 
 ## iOS
 
-The shared mobile interface and `tauri.ios.conf.json` are prepared. Generating, signing and testing an iOS application requires **macOS with Xcode and Apple's signing setup**. It cannot be compiled into an installable IPA on this Windows machine.
+See [Google OAuth and iOS setup](docs/ios-and-google-setup.md) for the current source preparation and Safari option without a Mac. The shared mobile interface and `tauri.ios.conf.json` are prepared for iOS/iPadOS 17.4+. Generating, signing and testing an iOS application requires **macOS with Xcode and Apple's signing setup**. It cannot be compiled into an installable IPA on this Windows machine.
 
-On a Mac with Tauri's iOS prerequisites installed:
+Run `npm run ios:doctor` on a Mac for a read-only prerequisite report. The commands below can compile and require separate user authorization. On a Mac with Tauri's iOS prerequisites installed:
 
 ```bash
 npm ci
@@ -87,7 +87,7 @@ Select your development team and device in the generated Xcode project. The iOS 
 
 ## Verification boundaries
 
-The first Windows-built APK is `ownGPT_0.1.4_android-arm64-debug.apk` (191,982,767 bytes). Android build tools verified its v2 APK signature, package `id.owngpt.client.debug`, application label **ownGPT**, minimum SDK 24, target SDK 36, ARM64-only native library, and 16 KB ZIP alignment. It contains no Windows executables. Debug symbols make this initial testing package large; this is not a store release.
+The first Windows-built APK is `SuperGPT_0.1.4_android-arm64-debug.apk` (191,982,767 bytes). Android build tools verified its v2 APK signature, package `id.sakelar.client.debug`, application label **SuperGPT**, minimum SDK 24, target SDK 36, ARM64-only native library, and 16 KB ZIP alignment. It contains no Windows executables. Debug symbols make this initial testing package large; this is not a store release.
 
 SHA-256: `1e16b30d9314a68c78247705efbe1e8c9337cbecc1b38f50767b0765985a0cb1`.
 

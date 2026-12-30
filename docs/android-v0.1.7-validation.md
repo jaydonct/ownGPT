@@ -6,7 +6,7 @@
 - User-started requests register a bounded dataSync foreground service, ongoing notification and partial wake lock. WebView is resumed during Home/pause while such a task is active. Successful, failed and aborted request paths release the registration in finally. The service does not auto-start, restart or run indefinitely; its hard ceiling is 330 seconds and the configured provider timeout still applies. Navigating app pages no longer calls chat.stop; Stop/new chat still cancel deliberately. This is not a durable job runner that survives force-stop, process death, reboot or every OEM battery restriction.
 - Photo/video selection accepts both media kinds. Photos get thumbnails; video gets a preview/play affordance; documents show name/type/size. Photos/video can open a full-screen preview; draft cards have remove controls and object URLs are revoked on unmount. Input still uses the delegated Android camera/file picker. Android package-visibility queries cover camera/video intents. No claim of original in-app camera UI parity is made.
 - Existing provider bridge sends supported image types and text-file contents. Video/PDF/Office binary uploads are still rejected before provider transmission; displaying a card is not support for those protocols. Current storage/vision/text limits remain explicit in fileLibrary.ts.
-- The native launch theme shows the custom ownGPT logo against the matching light/dark background, followed by a web loading logo pulse while initialization is pending. Reduced-motion disables the web pulse. Native reference timing/animation remains unresolved by static REA; no exact timing parity is claimed.
+- The native launch theme shows the custom SuperGPT logo against the matching light/dark background, followed by a web loading logo pulse while initialization is pending. Reduced-motion disables the web pulse. Native reference timing/animation remains unresolved by static REA; no exact timing parity is claimed.
 - Mobile markdown restores installed Apps SDK semantic spacing and type styles under app resets, including headings, emphasis, ordered/unordered lists, quotes, tables and syntax-highlighted code/copy controls. Preview metrics: paragraph16px/25.6px, h2 24px/29.328px, code13px/20.15px. This preserves SDK typography; exact Android native font metrics have not been measured on a physical device.
 
 ## Size and build
@@ -23,9 +23,9 @@ The previous 0.1.6 APK was 192,248,022 bytes; its native library alone was 185,0
 
 ## Final package verification
 
-- Final compacted/signed APK: `ownGPT_0.1.7_android-arm64-debug.apk`, 29,067,713 bytes (29.07 MB / 27.72 MiB), approximately 84.9% smaller than the prior192,248,022-byte APK.
+- Final compacted/signed APK: `SuperGPT_0.1.7_android-arm64-debug.apk`, 29,067,713 bytes (29.07 MB / 27.72 MiB), approximately 84.9% smaller than the prior192,248,022-byte APK.
 - SHA256: `ba7dcc1e2dee9e9ee7f21d4b62e3733cf2146bd64341538b5c2e1ee50a6f2f00`.
 - SDK apksigner verifies v2 signature; signer certificate SHA256 `869b4ad90279f3f311991e738549dafc349bb954941e4357b2a198e2339e8abf` matches0.1.6. SDK zipalign check with16KB native-library page alignment passed.
-- Package `id.owngpt.client.debug`, versionCode1007, versionName0.1.7, minSDK24, targetSDK36, ARM64 only. Manifest includes the dataSync foreground service and expected permissions; EndpointVault/TaskForegroundService classes and current production frontend asset names are present.
+- Package `id.sakelar.client.debug`, versionCode1007, versionName0.1.7, minSDK24, targetSDK36, ARM64 only. Manifest includes the dataSync foreground service and expected permissions; EndpointVault/TaskForegroundService classes and current production frontend asset names are present.
 - Incremental packaging left unused ZIP gaps. Compaction preserved byte-identical contents for every packaged member, then the result was aligned and signed with the same Android debug certificate. No API keys, private configuration or signing keys were bundled.
 - Final Kotlin/Android build passed;24 focused tests passed. Physical-device install/Home/restart/camera parity remains untested. No GitHub upload was performed in this task.

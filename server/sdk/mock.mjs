@@ -1,6 +1,6 @@
 // Explicit local UI fixture. No external requests, credentials, inference or billing.
 import { createServer } from 'node:http';
-const answer = '**Simulasi SDK lokal**\n\nAgents SDK berjalan di chat utama. Ini respons provider mock untuk menguji format dan tool, bukan jawaban model AI.\n\n- Composer dan riwayat memakai tampilan SuperGPT yang sama.\n- Persetujuan tool muncul di dalam jawaban.\n\n```typescript\nconst app = "SuperGPT by Sakelar";\n```';
+const answer = '**Simulasi SDK lokal**\n\nAgents SDK berjalan di chat utama. Ini respons provider mock untuk menguji format dan tool, bukan jawaban model AI.\n\n- Composer dan riwayat memakai tampilan ownGPT yang sama.\n- Persetujuan tool muncul di dalam jawaban.\n\n```typescript\nconst app = "ownGPT";\n```';
 createServer(async (req, res) => {
   if (req.url === '/v1/models') { res.setHeader('Content-Type', 'application/json'); res.end(JSON.stringify({ data: [{ id: 'reasoning-test-model' }] })); return; }
   if (req.url !== '/v1/chat/completions' || req.method !== 'POST') { res.writeHead(404).end(); return; }
@@ -19,4 +19,4 @@ createServer(async (req, res) => {
   let offset = 0;
   const timer = setInterval(() => { chunk({ content: answer.slice(offset, offset + 8) }); offset += 8; if (offset >= answer.length) { clearInterval(timer); chunk({}, 'stop'); res.end('data: [DONE]\n\n'); } }, 25);
   res.once('close', () => clearInterval(timer));
-}).listen(19092, '127.0.0.1', () => console.log('Synthetic SuperGPT mock: http://127.0.0.1:19092/v1 (no real AI)'));
+}).listen(19092, '127.0.0.1', () => console.log('Synthetic ownGPT mock: http://127.0.0.1:19092/v1 (no real AI)'));

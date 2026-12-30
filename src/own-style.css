@@ -1,0 +1,10 @@
+@layer own-identity {
+/* Identitas sendiri: aksen hangat dan sudut yang konsisten. */
+.d-setup-primary,.m-primary{background:#2563eb!important;color:#fff!important;border-radius:14px!important}
+.d-name-form input,.d-auth-connect-toggle,.d-setup-skip{border-radius:14px!important}
+.d-auth-identity span{background:#2563eb!important}
+.d-setup :focus-visible{outline-color:#2563eb!important}
+.d-brand-logo,.m-brand{filter:none!important}
+.d-setup-primary::before{background:#2563eb!important;background-color:#2563eb!important;border-radius:14px!important}
+.d-setup-primary,.d-setup-primary *{color:#fff!important}
+}

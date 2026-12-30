@@ -12,7 +12,7 @@ test.beforeEach(() => { records = new Map(); global.localStorage = { getItem: ke
 
 test('settings validate imported values, retain safe defaults and discard unknown secrets', () => {
   const value = normalizeSettings({ timeoutSeconds: Infinity, uiSize: 999, defaultEffort: 5, efforts: [2, 2, 3, 99], accent: 'url(evil)', notifications: 'true', instructions: 'x'.repeat(30000), billingUrl: 'https://user:secret@example.com', apiKey: 'fake-secret' });
-  assert.equal(value.timeoutSeconds, 120); assert.equal(value.uiSize, 24); assert.equal(value.defaultEffort, 2); assert.deepEqual(value.efforts, [2, 3]); assert.equal(value.accent, '#2f7bff'); assert.equal(value.notifications, false); assert.equal(value.instructions.length, 20000); assert.equal(value.billingUrl, ''); assert.ok(!JSON.stringify(value).includes('fake-secret'));
+  assert.equal(value.timeoutSeconds, 120); assert.equal(value.uiSize, 24); assert.equal(value.defaultEffort, 2); assert.deepEqual(value.efforts, [2, 3]); assert.equal(value.accent, '#2b6bca'); assert.equal(value.notifications, false); assert.equal(value.instructions.length, 20000); assert.equal(value.billingUrl, ''); assert.ok(!JSON.stringify(value).includes('fake-secret'));
 });
 test('settings persist and legacy reduced-motion preference migrates without disabling system mode', () => {
   localStorage.setItem('client-reduce-motion', 'true'); assert.equal(loadSettings().motion, 'on');

@@ -5,7 +5,7 @@
 Reference: user-supplied ChatGPT.apk, SHA256 a30ab9145da62893cd1c2a3ccee7d05764110908ff4819de0d7e9e8aa222055e.
 
 - APK resource XML inspected with Android SDK aapt2: adaptive foreground vector is 108 x 108dp; path ink spans approximately x=32..76, y=32..75.61. Background is a separate color resource. A monochrome layer is present.
-- Custom ownGPT glyph remains in use. Foreground SVG canvas now places the glyph at approximately 44dp width, with a separate opaque white background. Monochrome uses the same inset. Legacy PNG rendering is separate because Tauri enlarges adaptive foregrounds when generating legacy icons.
+- Custom SuperGPT glyph remains in use. Foreground SVG canvas now places the glyph at approximately 44dp width, with a separate opaque white background. Monochrome uses the same inset. Legacy PNG rendering is separate because Tauri enlarges adaptive foregrounds when generating legacy icons.
 - REA/JADX class search for Drawer had no matches in this obfuscated APK. REA inspected hfn.<clinit> (268f/90f composer constants) and ndn.invoke; the latter returned no decompiled body. Neither recovers sidebar duration. REA resource decoder was unavailable because apktool was absent. No global configuration was changed.
 - Evidence IDs: ev_ebcb488c7d1cbe862bd0b6d993dfb574da5c27930d5191bc8c71f7e4ee89d533 (class search), ev_47c00366ca8bd2cd6e8e2748594a362f14b45e06e45c12c7f4cfbeef409228b5 (method limitation).
 - Existing android-reference-later.png contact sheet shows circular left control, right compose + vertical overflow capsule after first message. Geometry is normalized to the same 390px-wide preview.

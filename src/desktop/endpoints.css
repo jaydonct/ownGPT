@@ -94,3 +94,5 @@
 :is(.d-root,.d-setup) .d-endpoint-form .d-error{display:block;border-color:#654541;background:#382826;color:#ffc0b8}
 :is(.d-root,.d-setup) .d-endpoint-form footer{position:static;display:flex;justify-content:flex-end;gap:12px;margin-top:28px;padding:20px 0 0;border-top:1px solid #383838;background:none}
 :is(.d-root,.d-setup) .d-endpoint-scope{display:flex;align-items:center;gap:10px;max-width:1250px;margin:24px auto 0;color:#888;font-size:14px;line-height:24px}
+
+

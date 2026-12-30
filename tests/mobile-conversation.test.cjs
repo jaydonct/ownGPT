@@ -11,6 +11,8 @@ function fixture() {
   const endpoint = { id: 'mock', name: 'Local mock', baseUrl: 'http://127.0.0.1:19092/v1', model: 'test', models: ['test'], auth: 'none', protocol: 'openai-compatible' };
   global.window = new EventTarget();
   global.localStorage = storage({ 'client-endpoint-profiles-v1': JSON.stringify({ version: 1, profiles: [endpoint], selectedId: 'mock' }) });
+  // These tests isolate plain provider transport; function calling is covered by mcp-direct.test.mjs.
+  localStorage.setItem('supergpt-main-ai-v1', JSON.stringify({ enabled: false }));
   global.sessionStorage = storage();
   let cursor = 0; const cells = [], cleanups = [];
   const hooks = {
@@ -26,6 +28,26 @@ function fixture() {
   };
 }
 function answer() { return new Response(JSON.stringify({ choices: [{ message: { content: 'Halo mobile', reasoning_content: 'Provider reasoning' } }] }), { headers: { 'content-type': 'application/json' } }); }
+
+test('completion notification is emitted only for a successful response with reminders enabled', async () => {
+  const app = fixture();
+  try {
+    const notices = [];
+    window.SuperGPTNotifications = { postMessage: raw => notices.push(JSON.parse(raw)) };
+    localStorage.setItem('client-settings-v1', JSON.stringify({ notifications: true }));
+    global.fetch = async () => answer();
+    await app.render().send('Finished task');
+    assert.equal(app.render().messages.at(-1).generationId, app.render().completedGeneration);
+    assert.ok(app.render().completedGeneration);
+    assert.equal(notices.length, 1); assert.equal(notices[0].op, 'notify'); assert.equal(notices[0].title, 'Finished task');
+    global.fetch = async () => new Response('', { status: 500 });
+    await app.render().send('Failed task'); assert.equal(notices.length, 1); assert.equal(app.render().completedGeneration, '');
+    localStorage.setItem('client-settings-v1', JSON.stringify({ notifications: false }));
+    global.fetch = async () => answer();
+    await app.render().send('Muted task'); assert.equal(notices.length, 1);
+    app.render().open('Finished task'); assert.equal(app.render().completedGeneration, '');
+  } finally { app.restore(); }
+});
 
 test('renaming and deleting other chats while streaming does not resurrect old history titles', async () => {
   const app = fixture();
@@ -94,7 +116,7 @@ test('mobile sends via shared provider transport and preserves desktop history a
     assert.equal(await app.render().send('Halo', [], false, { memories: false, instructions: true }, reply => { spokenReply = reply; }), true);
     assert.equal(spokenReply, 'Halo mobile');
     const view = app.render();
-    assert.equal(payload.model, 'test'); assert.equal(payload.messages[0].content, 'Halo');
+    assert.equal(payload.model, 'test'); assert.match(payload.messages[0].content, /Answer formatting \(ownGPT renders this\)/); assert.match(payload.messages[0].content, /Current request:\nHalo$/);
     assert.equal(view.busy, false); assert.equal(view.answerText(view.messages.at(-1)), 'Halo mobile');
     const saved = JSON.parse(localStorage.getItem('desktop-chat-content'));
     assert.equal(saved.Existing[0].text, 'Earlier'); assert.equal(saved.Halo.at(-1).reasoning, 'Provider reasoning');
@@ -138,7 +160,8 @@ test('temporary personalization applies only the selected local context and neve
     global.fetch = async (_, init) => { payload = JSON.parse(init.body); return answer(); };
     app.render().reset(true);
     await app.render().send('Hello', [], false, { memories: false, instructions: false });
-    assert.equal(payload.messages[0].content, 'Hello');
+    // Rendering guidance is not personal context, so it stays; saved notes and custom instructions do not.
+    assert.match(payload.messages[0].content, /Current request:\nHello$/); assert.doesNotMatch(payload.messages[0].content, /Local saved note|Use Indonesian/);
     app.render().reset(true);
     await app.render().send('Hello', [], false, { memories: true, instructions: false });
     assert.match(payload.messages[0].content, /Local saved note/);

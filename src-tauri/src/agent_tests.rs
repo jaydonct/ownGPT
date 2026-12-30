@@ -60,7 +60,7 @@ fn bundled_runtime_through_real_rust_channels_and_windows_job() {
         preview["text"]
             .as_str()
             .unwrap()
-            .contains("name = \"owngpt\"")
+            .contains("name = \"sakelar\"")
     );
     let host_process = state.host.lock().unwrap().as_ref().unwrap().child.id();
     state.shutdown();

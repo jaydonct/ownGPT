@@ -1,9 +1,9 @@
 [package]
-name = "owngpt"
-version = "0.1.0"
-description = "ownGPT - BYOK AI chat client"
+name = "sakelar"
+version = "0.1.24"
+description = "SuperGPT by Sakelar - Universal AI Client"
 authors = ["Sakelar contributors"]
-repository = "https://github.com/jaydonct/ownGPT"
+repository = "https://github.com/gabrieelibrahim/SuperGPT"
 edition = "2024"
 rust-version = "1.90"
 

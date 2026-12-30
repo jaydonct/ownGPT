@@ -26,7 +26,7 @@ These distinctions support investigating separate image and document renderers a
 
 A bounded DEX string scan found no `Splash` anchors. Native startup logo duration/easing/animation remains unresolved. Any added pulse/fade is implementation tuning and must not be labelled recovered 1:1 behavior.
 
-The same scan found `MarkdownRichText`, `CodeBlockImpl`, `GfmTableCellContent`, `FullscreenCodeBlockPreviewPage`, and code-block copy/edit/share/run analytics names. This demonstrates packaged rich-content identities, not their exact typography, spacing or visibility rules. Markdown/code/table rendering in ownGPT should be tested with actual content. Exact native font metrics and line heights require runtime screenshots at matched viewport/font scale; using the SDK semantic font stack is a deliberate implementation choice, not proof of identical Android font rendering.
+The same scan found `MarkdownRichText`, `CodeBlockImpl`, `GfmTableCellContent`, `FullscreenCodeBlockPreviewPage`, and code-block copy/edit/share/run analytics names. This demonstrates packaged rich-content identities, not their exact typography, spacing or visibility rules. Markdown/code/table rendering in SuperGPT should be tested with actual content. Exact native font metrics and line heights require runtime screenshots at matched viewport/font scale; using the SDK semantic font stack is a deliberate implementation choice, not proof of identical Android font rendering.
 
 ## Remaining verification
 

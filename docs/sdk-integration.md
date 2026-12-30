@@ -1,4 +1,4 @@
-# ownGPT: tools inside the main conversation
+# SuperGPT: tools inside the main conversation
 
 Agents SDK runs behind the existing mobile/desktop composer, using the selected
 Custom Endpoint, model and key. The original shell owns navigation, attachments,

@@ -13,7 +13,7 @@ function ProfileOverlay({ children, label, close, fullPage = false }: { children
     return () => { if (previous?.isConnected && !previous.closest('[inert]')) previous.focus(); };
   }, []);
   const content = <div className={'d-setup' + (fullPage ? ' d-auth-page' : '')} onMouseDown={event => { if (close && event.target === event.currentTarget) close(); }}>
-    {fullPage && <div className="d-auth-wordmark"><img className="d-brand-logo" src="/app-icon.svg" alt=""/>ownGPT</div>}
+    {fullPage && <div className="d-auth-wordmark"><img className="d-brand-logo" src="/supergpt-logo.png" alt=""/>ownGPT</div>}
     <div className="d-setup-dialog" ref={dialog} role="dialog" aria-modal="true" aria-label={label}
       onKeyDown={event => {
         if (event.key === 'Escape') { event.stopPropagation(); if (close) close(); }
@@ -62,7 +62,6 @@ export function Onboarding({ onComplete }: { onComplete: (profile: LocalProfile)
       {error && step === 2 && <ClientAlert className="d-setup-error">{error}</ClientAlert>}
       <div className="d-auth-divider"><span>ATAU</span></div>
       <button className="d-setup-skip" onClick={finish}>Lewati endpoint untuk sekarang</button>
-      
       <p className="d-auth-footnote">Koneksi ini opsional. Kamu bebas memilih penyedia AI.<br/>Pengaturan tersimpan di perangkat ini.</p>
     </div>
   </ProfileOverlay>;

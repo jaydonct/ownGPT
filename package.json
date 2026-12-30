@@ -1,7 +1,7 @@
 {
-  "name": "owngpt",
+  "name": "mobile-chat-reference",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.3.0",
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
@@ -26,12 +26,18 @@
     "icons:android": "node scripts/generateAndroidIcons.mjs",
     "android:init": "node scripts/mobile.mjs android init",
     "android:dev": "node scripts/mobile.mjs android dev",
-    "android:build": "node scripts/mobile.mjs android build --apk --target aarch64 --debug",
-    "ios:init": "node scripts/mobile.mjs ios init",
-    "ios:dev": "node scripts/mobile.mjs ios dev",
-    "ios:build": "node scripts/mobile.mjs ios build",
+    "android:build": "node scripts/mobile.mjs android build --apk --target aarch64",
+    "android:build:debug": "node scripts/mobile.mjs android build --apk --target aarch64 --debug",
+    "android:signing:init": "node scripts/setupAndroidSigning.mjs",
+    "test:android-release": "node scripts/androidStartupSmoke.mjs",
+    "ios:init": "node scripts/ios.mjs init",
+    "ios:dev": "node scripts/ios.mjs dev",
+    "ios:build": "node scripts/ios.mjs build",
     "sdk:server": "node server/sdk/main.mjs",
-    "test:sdk": "node --test tests/sdk-*.test.mjs"
+    "test:sdk": "node --test tests/sdk-*.test.mjs",
+    "release:android": "node scripts/publishAndroidRelease.mjs",
+    "build:mobile": "tsc --noEmit && vite build --mode mobile && node scripts/checkSdkStyles.mjs",
+    "ios:doctor": "node scripts/ios.mjs doctor"
   },
   "dependencies": {
     "@openai/agents": "0.20.0",
@@ -40,9 +46,17 @@
     "@tauri-apps/api": "^2.12.4",
     "@tauri-apps/plugin-http": "^2.8.3",
     "@tauri-apps/plugin-opener": "^2.7.2",
+    "katex": "0.18.2",
+    "mermaid": "12.2.0",
     "openai": "7.38.0",
+    "pdfjs-dist": "6.4.299",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
+    "rehype-katex": "7.0.1",
+    "remark-gfm": "4.0.1",
+    "remark-math": "6.0.0",
+    "remark-parse": "11.0.0",
+    "unified": "11.0.5",
     "zod": "4.3.6"
   },
   "devDependencies": {

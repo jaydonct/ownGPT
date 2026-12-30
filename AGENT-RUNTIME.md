@@ -13,7 +13,7 @@ The custom client integrates through the documented [Codex App Server protocol](
 | Capability | Behavior |
 | --- | --- |
 | Workspace | Separate Choose project picker/absolute path, recent folders, project source preview and actual host identity |
-| Provider | Selected custom Base URL/model; Responses API required; no forced penyedia/OpenAI account |
+| Provider | Selected custom Base URL/model; Responses API required; no forced Sakelar/OpenAI account |
 | Agent loop | Private installed app-server over newline JSON-RPC; initialize, thread/start and turn/start |
 | Chat | Agent deltas/final messages streamed into existing composer/history flow; explicit text/image attachments |
 | Terminal | Native commandExecution items and live output, with exit/status details |

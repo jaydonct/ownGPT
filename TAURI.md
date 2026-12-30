@@ -1,4 +1,4 @@
-# ownGPT by penyedia desktop
+# SuperGPT by Sakelar desktop
 
 The first Tauri 2 desktop target reuses the existing React interface. It does not import Chrome history, provider profiles, API keys, or browser storage into the desktop app.
 
@@ -17,7 +17,7 @@ The desktop development frontend uses loopback port 1420 with strict port select
 npm run desktop:build
 ```
 
-Outputs: `src-tauri/target/release/owngpt.exe` and `src-tauri/target/release/bundle/nsis/`. The installer is not code-signed in this first version. No signing credentials or updater endpoint are included.
+Outputs: `src-tauri/target/release/sakelar.exe` and `src-tauri/target/release/bundle/nsis/`. The installer is not code-signed in this first version. No signing credentials or updater endpoint are included.
 
 If Rust is installed outside the normal PATH, optional `CARGO_HOME` and `RUSTUP_HOME` paths can be set in `.env.desktop.local`. `DESKTOP_WINDOWS_SDK` can select an extracted official Windows SDK, and `DESKTOP_NODE_PATH` can select the Node executable to bundle (its adjacent LICENSE is required). The desktop launcher loads this file locally; Git ignores it and the app does not bundle it. Standard Rust installations need no such file.
 

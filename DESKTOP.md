@@ -1,4 +1,4 @@
-# ownGPT desktop UI
+# SuperGPT desktop UI
 
 ## Active experience
 
@@ -38,11 +38,11 @@ Ctrl+Shift+S toggles the sidebar, Ctrl+N or Ctrl+Shift+O starts a new local conv
 
 The newer desktop UI requires a local display name on first launch, then offers the existing endpoint editor as an optional second step. Skipping preserves any saved endpoint metadata and session credentials. The form can be revisited through Profile / Custom Endpoint. No automatic connection test is performed. The local name persists under `client-local-profile-v1`; it updates avatar initials and the editable profile menu name, replacing the reference's hardcoded identity. This is not account authentication or cross-device identity.
 
-Setup uses a full-page dark authentication-style presentation outside the scaled desktop canvas: a centered narrow column, rounded outline inputs, pill buttons and a persistent independent penyedia wordmark. Its name column is 340 CSS px wide and the connection column is 410 CSS px, matching the supplied reference's proportions at 150% display scale rather than treating screenshot pixels as CSS pixels. Name inputs and primary buttons are 52 CSS px high. Widths shrink to fit smaller screens.
+Setup uses a full-page dark authentication-style presentation outside the scaled desktop canvas: a centered narrow column, rounded outline inputs, pill buttons and a persistent independent Sakelar wordmark. Its name column is 340 CSS px wide and the connection column is 410 CSS px, matching the supplied reference's proportions at 150% display scale rather than treating screenshot pixels as CSS pixels. Name inputs and primary buttons are 52 CSS px high. Widths shrink to fit smaller screens.
 
 Name editing retains its existing responsive dialog. Both use initial focus, Tab containment and hidden/inert inactive steps. The endpoint step first shows a compact connection choice and Skip; activating Custom endpoint reveals the editor and focuses its first field. Kembali collapses it without discarding the draft. Returning to edit the name also retains the endpoint draft. Existing chat state is retained. The rail More menu opens on pointer hover, with a short leave grace while crossing into its panel, and keeps click/touch and keyboard activation. Escape restores focus to its trigger without reopening the panel. Unsupported account actions identify their integration requirements; Invite a coworker is disabled to match the reference.
 
-A recommendation card in setup and endpoint settings links explicitly to `https://`; it does not preconfigure a provider or route requests through penyedia. The startup flow can be reused by future native wrappers, but no APK/EXE packaging is implemented here.
+A recommendation card in setup and endpoint settings links explicitly to `https://sakelar.web.id`; it does not preconfigure a provider or route requests through Sakelar. The startup flow can be reused by future native wrappers, but no APK/EXE packaging is implemented here.
 
 ## Functional Settings tabs
 
@@ -50,7 +50,7 @@ The reference recording's settings navigation now has actual pages rather than a
 
 ## Endpoint settings theme
 
-Custom Endpoint uses a centered single-column desktop layout with compact saved connections above a flat editor, rounded fields, neutral toggles and pill actions. The penyedia recommendation is secondary below the form. Model discovery, session-scoped keys and profile add/select/edit/delete keep their existing behavior. Desktop styling is scoped with `.d-endpoint-settings`; onboarding retains its narrow layout.
+Custom Endpoint uses a centered single-column desktop layout with compact saved connections above a flat editor, rounded fields, neutral toggles and pill actions. The Sakelar recommendation is secondary below the form. Model discovery, session-scoped keys and profile add/select/edit/delete keep their existing behavior. Desktop styling is scoped with `.d-endpoint-settings`; onboarding retains its narrow layout.
 
 ## Fonts
 
@@ -70,8 +70,8 @@ Desktop text chat now calls the selected OpenAI-compatible profile's `/chat/comp
 
 `ProviderModelMenu.tsx` lists saved provider models with search, selected checks and incremental rendering. Discovery in settings exposes a searchable result list rather than relying solely on native datalist behavior. Both lists use dark, narrow scrollbars. The effort popover follows the six-stop reference with a white thumb, dots, lightning/reset controls and a model link. Its values are sent as `reasoning_effort` only when the profile's explicit compatibility checkbox is enabled; not all providers/models accept these values. Local agent approval uses actual runtime requests, and Plan mode constrains native turns. Without the agent, the permissions control explains that ordinary chat cannot execute local commands. Goal is a prompt draft, not an autonomous background goal runner. Plugins configures actual MCP servers; Skills stores reusable prompt instructions.
 
-In localhost development, `scripts/localProviderRelay.mjs` forwards same-origin, loopback-only JSON requests through the Vite process to the configured provider. It does not use a penyedia relay, save credentials, forward cookies or follow redirects. It enforces request size and timeout limits and limits destination paths to models/chat completions. Vite production builds omit this transport; a static web deployment requires provider CORS or a future explicitly configured native/self-hosted transport. No cloud/backend integration or packaging is included.
+In localhost development, `scripts/localProviderRelay.mjs` forwards same-origin, loopback-only JSON requests through the Vite process to the configured provider. It does not use a Sakelar relay, save credentials, forward cookies or follow redirects. It enforces request size and timeout limits and limits destination paths to models/chat completions. Vite production builds omit this transport; a static web deployment requires provider CORS or a future explicitly configured native/self-hosted transport. No cloud/backend integration or packaging is included.
 
-`npm run test:providers` covers fragmented SSE, JSON fallback, configured model/auth/effort payloads, safe errors and real local HTTP relay security/forwarding. Additional DOM checks cover provider-derived model selection, streaming/history, retry, stop, navigation cancellation and existing setup/navigation regressions. A public unauthenticated probe confirmed the penyedia endpoint's OPTIONS preflight returns 401 without CORS headers; the local relay reaches that provider and preserves its unauthenticated 401. A successful paid request with the user's actual key has not been verified.
+`npm run test:providers` covers fragmented SSE, JSON fallback, configured model/auth/effort payloads, safe errors and real local HTTP relay security/forwarding. Additional DOM checks cover provider-derived model selection, streaming/history, retry, stop, navigation cancellation and existing setup/navigation regressions. A public unauthenticated probe confirmed the Sakelar endpoint's OPTIONS preflight returns 401 without CORS headers; the local relay reaches that provider and preserves its unauthenticated 401. A successful paid request with the user's actual key has not been verified.
 
 Production build and read-only server-render smoke checks cover both home variants, disabled classic routing, Add menu, navigation pin labels and user-turn markers. Browser visual QA was blocked by the browser origin permission gate. Pixel identity and exact animation timing are not established. Native window controls are decorative in the browser. The detached header/horizontal-form regression was fixed by scoping legacy mobile `header`/`form` CSS to `.app`; synthetic computed-style tests cover the agent dialog and project form. Official SDK icons do not guarantee that every symbol matches the current ChatGPT desktop application.

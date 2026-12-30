@@ -20,7 +20,7 @@ settings navigation repair is authorized and implemented independently.
 
 Agents SDK runs the model/tool loop and can coordinate specialist agents. It
 does not provide an Android settings screen or the ChatGPT mobile UI. The
-documented server runtimes include Node 22+, Deno and Bun. ownGPT's Android
+documented server runtimes include Node 22+, Deno and Bun. SuperGPT's Android
 WebView is not a Node runtime; server orchestration needs an actual backend.
 Browser Realtime uses a separate transport and short-lived credentials.
 
@@ -53,12 +53,12 @@ a separate preview before replacing the current mobile chat surface.
 
 The inspected provider guide supports `OpenAIProvider({ baseURL, apiKey,
 useResponses: false })` for the Chat Completions path, or a custom `ModelProvider`
-adapter. This can preserve penyedia AI and other OpenAI-compatible endpoints,
+adapter. This can preserve Sakelar AI and other OpenAI-compatible endpoints,
 but it does not add unsupported provider features. Responses-only tools and
 Realtime voice cannot be enabled merely by changing a base URL.
 
 ChatKit's custom `api.url` must serve the ChatKit protocol. It cannot point
-directly at ownGPT's existing `/v1/chat/completions` URL. The official custom
+directly at SuperGPT's existing `/v1/chat/completions` URL. The official custom
 server guide uses a ChatKit Python server, thread/message storage and a file
 store. It can connect to an agent service, including a JS Agents SDK backend,
 through an adapter. Combining those services introduces backend work and
@@ -75,5 +75,5 @@ deployment costs; they are not bundled inside the APK by installing npm packages
 4. Add Realtime only after the selected endpoint's audio protocol is known.
 5. Add background workers if tasks must survive app/process termination.
 
-No SDK feature is claimed active in ownGPT by this assessment. No inference
+No SDK feature is claimed active in SuperGPT by this assessment. No inference
 was sent, API key entered, hosted agent deployed, APK built or release published.

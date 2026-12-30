@@ -36,7 +36,7 @@ Local tools follow the configured runtime sandbox. Native folder selection/file 
 - Selecting a folder does not upload it. Project preview reads only the file selected in that folder; Send explicitly includes attached contents. An enabled agent can read files according to its sandbox and sends the context it uses to the chosen provider.
 - Chat backups contain messages and conversation metadata; file blobs, provider profiles/keys, notes, reminders and MCP configuration are not included. Import restores text plus pin/archive/project metadata; reattach files separately.
 - Folder scans visit at most 3,000 entries/eight directory levels. Project text preview rejects traversal/symlink escapes, binary NUL bytes and files over 512 KB.
-- Development requests use same-origin JSON POST from loopback only, bounded to 8 MB. No third-party requests are routed through penyedia.
+- Development requests use same-origin JSON POST from loopback only, bounded to 8 MB. No third-party requests are routed through Sakelar.
 
 ## External capabilities still requiring implementation
 

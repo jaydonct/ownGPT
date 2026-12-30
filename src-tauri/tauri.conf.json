@@ -2,8 +2,8 @@
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
   "productName": "ownGPT",
   "mainBinaryName": "ownGPT",
-  "version": "0.1.0",
-  "identifier": "win.jaydon.owngpt",
+  "version": "0.1.24",
+  "identifier": "id.sakelar.client",
   "build": {
     "frontendDist": "../dist",
     "devUrl": "http://127.0.0.1:1420",
@@ -37,9 +37,7 @@
       "runtime/": "runtime/"
     },
     "targets": [
-      "nsis",
-      "app",
-      "dmg"
+      "nsis"
     ],
     "windows": {
       "nsis": {
@@ -48,7 +46,7 @@
       }
     },
     "category": "Productivity",
-    "shortDescription": "BYOK AI chat client \u2014 bring your own API key",
+    "shortDescription": "Universal AI client with configurable providers",
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",

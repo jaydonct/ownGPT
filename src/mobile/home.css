@@ -2,7 +2,8 @@
    Android density is not inferred from a screenshot. Native TempChatIcon is 24. */
 /* Android uses Roboto for its normal UI. Bundle the existing OFL asset so the
    Windows preview does not substitute Segoe UI with different weight/metrics. */
-.m-app{--font-sans:ui-sans-serif,system-ui,sans-serif;font-family:var(--font-sans);font-weight:400;font-synthesis:none;--m-home-edge:12.1px;--m-home-rest-bottom:34.3px}
+@font-face{font-family:SuperGPTRoboto;src:url('/fonts/Roboto-Variable.ttf') format('truetype');font-weight:100 900;font-style:normal;font-display:swap}
+.m-app{--font-sans:SuperGPTRoboto,Roboto,ui-sans-serif,system-ui,sans-serif;font-family:var(--font-sans);font-weight:400;font-synthesis:none;--m-home-edge:12.1px;--m-home-rest-bottom:34.3px}
 .m-home-header{position:relative;height:69.3px;padding:12.1px 14px;gap:0}
 .m-app .m-home-header .m-round{width:45.1px;height:45.1px;min-height:45.1px;padding:8px;background:#303030;flex-shrink:0}
 .m-home-header .m-round svg{width:24px!important;height:24px!important}
@@ -42,3 +43,4 @@ html[data-client-theme=light] .m-home-header .m-round{background:var(--m-field);
 html[data-client-theme=light] .m-home-header .m-mode{background:#ddd}
 html[data-client-theme=light] .m-suggestions button,html[data-client-theme=light] .m-temporary-home p,html[data-client-theme=light] .m-temporary-home .m-learn-more{color:#666}
 @media(max-width:340px){.m-home-header .m-mode{width:156px}.m-app .m-suggestions button{font-size:16px}}
+.m-suggestion-mark{width:21px;height:21px;flex:none;border-radius:5px;background:#fff;padding:2px;box-sizing:border-box;object-fit:contain}

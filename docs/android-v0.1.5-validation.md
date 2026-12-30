@@ -6,7 +6,7 @@ Date: 2026-10-18.
 
 - Command: `npm run android:build`.
 - Output: `app-universal-debug.apk`, containing only `arm64-v8a` native code for the requested aarch64 target.
-- Package: `id.owngpt.client.debug`, label ownGPT, version name `0.1.5`, version code `1005`.
+- Package: `id.sakelar.client.debug`, label SuperGPT, version name `0.1.5`, version code `1005`.
 - Android SDK target: 36. This is a debug/test APK, not a production store release.
 - Kotlin compilation succeeds, including the appearance bridge and status/navigation icon contrast handling added in the previous change.
 - Production frontend build and SDK stylesheet layer-order verification pass. All 103 automated tests pass.

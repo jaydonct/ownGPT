@@ -27,6 +27,7 @@ void initializeMobileEndpointVault().finally(() => {
   createRoot(document.getElementById('root')!).render(<Shell/>);
   requestAnimationFrame(() => requestAnimationFrame(() => {
     window.dispatchEvent(new CustomEvent('client-ready'));
+    try { (window as unknown as { SuperGPTLaunch?: { postMessage(value: string): void } }).SuperGPTLaunch?.postMessage('ready'); } catch { /* Native launch has a bounded fallback. */ }
     document.getElementById('launch-splash')?.remove();
   }));
 });
@@ -50,6 +51,10 @@ import './mobile/composer-motion.css';
 
 import './mobile/voice-attachments.css';
 import './mobile/media-rich-text.css';
+import './rich/rich-blocks.css';
 
 import './mobile/reference-motion.css';
+import './mobile/media-menu-refinements.css';
 import './mobile/settings-motion.css';
+import './own-style.css';
+import './i18n';
