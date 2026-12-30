@@ -217,7 +217,7 @@ export function Desktop(){
   else if(action==='membership'||action==='new-project-membership'){if(action==='new-project-membership')setProjects(previous=>[...new Set([...previous,value])]);setMembership(previous=>({...previous,[target]:value}))}
   else if(action==='restore'){setArchived(previous=>previous.filter(item=>item!==value));setToast('Chat restored');return}
   else if(action==='open'){openChat(value);return}
-  else if(action==='backup'){downloadFile('supergpt-chat-backup.json',JSON.stringify({version:1,conversations:[...new Set<string>([...titles,...pinned,...archived])].map(name=>({title:name,messages:conversation(name),pinned:pinned.includes(name),archived:archived.includes(name),project:membership[name]||''}))},null,2),'application/json');return}
+  else if(action==='backup'){downloadFile('owngpt-chat-backup.json',JSON.stringify({version:1,conversations:[...new Set<string>([...titles,...pinned,...archived])].map(name=>({title:name,messages:conversation(name),pinned:pinned.includes(name),archived:archived.includes(name),project:membership[name]||''}))},null,2),'application/json');return}
   else if(action==='import'){let imported=false;
    try{
     const data=JSON.parse(value),entries=Array.isArray(data.conversations)?data.conversations:[data];

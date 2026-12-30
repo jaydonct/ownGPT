@@ -41,8 +41,8 @@ export async function exportDeviceFile(name: string, text: string, type = 'appli
 export async function reportBug() {
   const entries = JSON.parse(diagnosticReport());
   const recent = entries.entries.slice(-8).map((entry: { area: string; event: string; detail: object }) => `${entry.area}: ${entry.event} ${JSON.stringify(entry.detail)}`).join('\n');
-  const draft = `Laporan bug ownGPT\n\nMasalah: \nLangkah kejadian: \n\nPlatform: ${entries.native ? 'APK' : 'Browser'}\nViewport: ${innerWidth}×${innerHeight}\nLog terakhir:\n${recent}`.slice(0, 3800);
-  const url = 'https://t.me/gaasssiikkkkk?text=' + encodeURIComponent(draft);
+  const draft = `Masalah: \nLangkah kejadian: \n\nVersi ownGPT: 0.3.0\nPlatform: ${entries.native ? 'APK' : 'Browser'}\nViewport: ${innerWidth}×${innerHeight}\nLog terakhir:\n${recent}`.slice(0, 3800);
+  const url = 'mailto:jaydon@ah.lat?subject=' + encodeURIComponent('Laporan bug ownGPT') + '&body=' + encodeURIComponent(draft);
   if (isNativeDesktop()) { const { openUrl } = await import('@tauri-apps/plugin-opener'); await openUrl(url); }
   else window.open(url, '_blank', 'noopener,noreferrer');
 }

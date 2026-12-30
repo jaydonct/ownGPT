@@ -15,5 +15,6 @@ npm test
 
 ## Notes
 
-- English is the default. A language picker (onboarding and settings) offers Indonesian, Chinese, Spanish, Arabic (not recommended), Hindi and Japanese. Only the main screens are translated so far; other text is still in Indonesian.
+- English is the default. The language picker (onboarding, and in Settings above Appearance) offers Indonesian, Chinese, Spanish, Arabic (not recommended), Hindi and Japanese. Interface text is translated across the app, including Settings subpages.
 - In the web build, API keys are kept for the browser session only.
+- Bug reports: use "Report a bug" in Settings, or email jaydon@ah.lat.

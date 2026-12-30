@@ -1,7 +1,7 @@
 import { UIIcon as I } from '../components/UIIcon';
 export const settingsTabs = [
   ['General', 'settings', 'permissions folder send notifications suggestions'], ['Import', 'download', 'backup migration json'],
-  ['Profile', 'page', 'name avatar activity'], ['Appearance', 'bulb', 'theme font colors size motion contrast'],
+  ['Profile', 'page', 'name avatar activity'], ['Appearance', 'bulb', 'theme font colors size motion contrast language bahasa'],
   ['Account', 'comment', 'name logout local'], ['Archived chats', 'archive', 'history restore delete search'],
   ['Voice', 'mic', 'microphone dictation language speech audio'], ['Storage', 'folder', 'files persistence clear export'],
   ['Configuration', 'shield', 'model effort access network timeout plugins'], ['Personalization', 'settings', 'memory instructions writing'],
