@@ -2,12 +2,12 @@
   "id": "/",
   "name": "ownGPT",
   "short_name": "ownGPT",
-  "lang": "id",
-  "description": "Chat AI dengan endpoint pilihan dan plugin yang kamu hubungkan.",
+  "lang": "en",
+  "description": "AI chat with your chosen endpoint and the plugins you connect.",
   "start_url": "/?mobile=1",
   "scope": "/",
   "display": "standalone",
   "background_color": "#000000",
   "theme_color": "#000000",
-  "icons": [{ "src": "/ownGPT/app-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+  "icons": [{ "src": "/app-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
 }
