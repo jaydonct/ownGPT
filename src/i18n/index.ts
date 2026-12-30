@@ -11,7 +11,7 @@ const done = new WeakMap<Node, string>();
 
 function translate(value: string): string {
   const key = value.trim(), entry = Object.prototype.hasOwnProperty.call(dictionary, key) ? dictionary[key] : undefined;
-  return entry && language !== 'id' ? value.replace(key, entry[order.indexOf(language)]) : value;
+  return entry && language !== 'id' ? value.replace(key, entry[order.indexOf(language)] ?? entry[0]) : value;
 }
 function apply(root: Node) {
   if (root.nodeType === Node.TEXT_NODE) {
@@ -28,7 +28,7 @@ function apply(root: Node) {
   root.childNodes.forEach(apply);
 }
 function addPicker() {
-  const host = document.querySelector('.d-auth-wordmark, .m-settings, .d-settings-content');
+  const host = document.querySelector('.d-auth-wordmark, .m-settings-body, .d-settings-content');
   if (!host || document.querySelector('.own-language')) return;
   const select = document.createElement('select');
   select.className = 'own-language'; select.setAttribute('aria-label', 'Language');
