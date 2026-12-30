@@ -1,13 +1,26 @@
 {
-  "id": "/",
-  "name": "ownGPT",
-  "short_name": "ownGPT",
-  "lang": "en",
-  "description": "AI chat with your chosen endpoint and the plugins you connect.",
-  "start_url": "/?mobile=1",
-  "scope": "/",
-  "display": "standalone",
   "background_color": "#000000",
-  "theme_color": "#000000",
-  "icons": [{ "src": "/app-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+  "description": "AI chat with your chosen endpoint and the plugins you connect.",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "any",
+      "src": "app-icon.svg",
+      "type": "image/svg+xml"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "supergpt-logo.png",
+      "type": "image/png"
+    }
+  ],
+  "id": "./?mobile=1",
+  "lang": "en",
+  "name": "ownGPT",
+  "scope": "./",
+  "short_name": "ownGPT",
+  "start_url": "./?mobile=1",
+  "theme_color": "#000000"
 }
