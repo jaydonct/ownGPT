@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://jaydonct.github.io/ownGPT/">Try the web app</a></strong>
+  <strong><a href="https://owngpt.ah.lat/">Try the web app</a></strong>
   ·
   <a href="https://github.com/jaydonct/ownGPT/releases">Download</a>
   ·
@@ -34,7 +34,7 @@
 
 ## Getting started
 
-1. Open the [web app](https://jaydonct.github.io/ownGPT/), or grab a build from [Releases](https://github.com/jaydonct/ownGPT/releases).
+1. Open the [web app](https://owngpt.ah.lat/), or grab a build from [Releases](https://github.com/jaydonct/ownGPT/releases).
 2. Enter your name, then add your endpoint: paste the base URL (including `/v1` if your provider needs it) and your API key.
 3. Pick a model and start chatting. On a phone, use your browser's "Add to Home Screen" to keep ownGPT one tap away.
 
