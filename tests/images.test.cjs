@@ -33,7 +33,7 @@ function load(file) {
         }
       }).outputText;
 
-  new Function('require', 'module', 'exports', output)(name => {
+  new Function('require', 'module', 'exports', output.replaceAll('import.meta.env.BASE_URL', "'/'"))(name => {
     if (!name.startsWith('.')) return require(name);
     const base = path.resolve(path.dirname(file), name);
     return load([base + '.tsx', base + '.ts', base + '/index.ts'].find(candidate => fs.existsSync(candidate)));

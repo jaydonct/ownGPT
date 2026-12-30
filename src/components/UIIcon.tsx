@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react';
+import { publicAsset } from '../lib/publicAsset';
 import { officialIcons } from './openai-icons/index';
 
 // Official Apps SDK UI icons where a matching symbol exists.
@@ -15,7 +16,7 @@ const icons: Record<string, ReactNode> = {
   computer: <><rect x="4" y="4" width="16" height="12" rx="1.7"/><path d="M2.5 16.5h19v2a1 1 0 0 1-1 1h-17a1 1 0 0 1-1-1v-2Z"/></>,
   sketch: <path d="M3 16.5C7 8.5 14.4 2 17 4.3c2.4 2.1-10.9 14.3-9 16.1 1.8 1.7 10.3-10.1 12.2-7.9 1.8 2.1-6.6 9.1-3.2 9.2 1.5 0 3.5-1.9 4.8-3.1"/>,
   // Preserve the previously approved Plugins asset and its original 27px canvas.
-  plugin: <use href="/plugins-symbol.svg#plugins"/>,
+  plugin: <use href={publicAsset('plugins-symbol.svg#plugins')}/>,
   shield: <><path d="M10.9 2.8a2.3 2.3 0 0 1 2.2 0L19 6a1.9 1.9 0 0 1 1 1.7v5.2c0 3.3-2.5 5.5-6.9 8a2.1 2.1 0 0 1-2.2 0C6.5 18.4 4 16.2 4 12.9V7.7A1.9 1.9 0 0 1 5 6l5.9-3.2Z"/><path d="m8.3 10 2.5 2-2.5 2M13.5 14h2.2"/></>,
   panels: <><rect x="4" y="4" width="16" height="16" rx="2.4"/><path d="m10.5 9 2-1v8M10.5 16h4" strokeWidth="1.3"/></>,
   library: <><rect x="3" y="3.5" width="5" height="17" rx="1.4"/><rect x="8" y="3.5" width="5" height="17" rx="1.4"/><rect x="14" y="3.3" width="5" height="17" rx="1.4" transform="rotate(-10 16.5 12)"/></>,

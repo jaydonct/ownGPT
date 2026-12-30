@@ -22,6 +22,13 @@ import './desktop/rich-text.css';
 import './desktop/sdk-controls.css';
 import './desktop/images.css';
 try { document.documentElement.dataset.reduceMotion = String(localStorage.getItem('client-reduce-motion') === 'true'); } catch { /* Preferences are optional. */ }
+// Web/PWA only: a plain browser gets the offline shell; Tauri/native builds
+// already bundle their assets and must not register a service worker.
+if ('serviceWorker' in navigator && !('__TAURI_INTERNALS__' in window)) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register(import.meta.env.BASE_URL + 'sw.js').catch(() => { /* The app works without it. */ });
+  });
+}
 initializeNativeDesktop();
 void initializeMobileEndpointVault().finally(() => {
   createRoot(document.getElementById('root')!).render(<Shell/>);

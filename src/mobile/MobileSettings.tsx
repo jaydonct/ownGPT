@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react';
+import { publicAsset } from '../lib/publicAsset';
 import { MobileNavigationIcon as Icon } from './MobileNavigationIcon';
 import { ClientSwitch } from '../components/SDKPrimitives';
 import { type ClientSettings } from '../lib/clientSettings';
@@ -78,7 +79,7 @@ export function MobileSettings(p: Props) {
     : screen === 'usage' ? <MobileUsage onEndpoint={p.onEndpoint}/>
     : screen === 'data' ? <><Group><Row title="Ekspor obrolan" onClick={() => void exportChats()}/><Row title="Arsipkan semua obrolan" onClick={() => { p.onArchive([...new Set([...p.archived, ...p.titles])]); p.onNotice('Semua obrolan diarsipkan.'); }}/></Group><Group title="Obrolan diarsipkan">{p.archived.filter(title => p.titles.includes(title)).map(title => <Row key={title} title={title}><button aria-label={'Pulihkan ' + title} onClick={() => p.onArchive(p.archived.filter(value => value !== title))}>Pulihkan</button></Row>)}{!p.archived.length && <p className="m-setting-empty">Belum ada arsip.</p>}</Group></>
     : screen === 'storage' ? <Group><Row title="Library perangkat" detail={storage || 'Memeriksa…'} onClick={page('deviceLibrary')}/><Row title="Obrolan lokal" detail={String(p.titles.length)}/><Row title="Ekspor obrolan" onClick={() => void exportChats()}/></Group>
-    : screen === 'about' ? <><div className="m-setting-about"><img className="m-brand" src="/supergpt-logo.png" alt=""/><h2>ownGPT</h2><p>0.3.0</p></div><Group><Row title="Custom Endpoint" onClick={p.onEndpoint}/></Group><p className="m-setting-caption">Client AI independen untuk penyedia API pilihanmu.</p></>
+    : screen === 'about' ? <><div className="m-setting-about"><img className="m-brand" src={publicAsset('supergpt-logo.png')} alt=""/><h2>ownGPT</h2><p>0.3.0</p></div><Group><Row title="Custom Endpoint" onClick={p.onEndpoint}/></Group><p className="m-setting-caption">Client AI independen untuk penyedia API pilihanmu.</p></>
     : screen === 'account' ? <><Group><Row title="Profil lokal" detail={p.profile?.name}/><Row title="Penyedia" detail={p.provider || 'Belum dipilih'} onClick={p.onEndpoint}/></Group><p className="m-setting-caption">ownGPT menggunakan profil lokal. Langganan, email, nomor telepon dan tagihan akun ChatGPT tidak terhubung ke client ini.</p></>
     : screen === 'security' ? <><Group><Row title="API key" detail="Sesi ini" onClick={p.onEndpoint}/></Group><p className="m-setting-caption">API key disimpan selama sesi tab. Profil, preferensi dan riwayat berada di perangkat. Masuk akun OpenAI tidak digunakan.</p></>
     : <><Group><Row title="Kontrol data lokal" onClick={page('data')}/><Row title="Penyedia API" detail={p.provider || 'Belum dipilih'} onClick={p.onEndpoint}/></Group><p className="m-setting-caption">Riwayat lokal disimpan di perangkat. Kebijakan retensi, pelatihan dan pemrosesan permintaan ditentukan penyedia API yang kamu pilih.</p></>}

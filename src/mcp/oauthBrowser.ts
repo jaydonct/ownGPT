@@ -1,4 +1,5 @@
 import { isNativeDesktop } from '../lib/nativeDesktop';
+import { publicAsset } from '../lib/publicAsset';
 type Bridge = { postMessage(value: string): void; addEventListener(type: 'message', listener: (event: MessageEvent) => void): void };
 const native = () => typeof window === 'undefined' ? undefined : (window as Window & { SuperGPTMcpOAuth?: Bridge }).SuperGPTMcpOAuth;
 let attached: Bridge | undefined;
@@ -37,12 +38,12 @@ export async function prepareOAuthBrowser(signal: AbortSignal, options: { root?:
   // Open before asynchronous discovery, while the user click still permits a popup.
   const popup = window.open('about:blank', 'supergpt-mcp-login', 'popup,width=520,height=720');
   if (!popup) throw Error('Izinkan jendela login di browser, lalu coba lagi.');
-  const redirectUri = new URL('/oauth-callback.html', location.origin).href;
+  const redirectUri = new URL(publicAsset('oauth-callback.html'), location.origin).href;
   return { redirectUri, close: () => popup.close(), authorize: (url, state) => new Promise((resolve, reject) => {
     const finish = (error?: Error, callback?: string) => { clearInterval(timer); window.removeEventListener('message', receive); signal.removeEventListener('abort', abort); if (error) reject(error); else resolve(callback!); };
     const receive = (event: MessageEvent) => {
       if (event.source !== popup || event.origin !== location.origin || event.data?.type !== 'supergpt-oauth' || typeof event.data.url !== 'string') return;
-      try { const callback = new URL(event.data.url); if (callback.origin !== location.origin || callback.pathname !== '/oauth-callback.html' || callback.searchParams.get('state') !== state) return; finish(undefined, callback.href); } catch { /* Ignore malformed callbacks. */ }
+      try { const callback = new URL(event.data.url); if (callback.origin !== location.origin || callback.pathname !== new URL(redirectUri).pathname || callback.searchParams.get('state') !== state) return; finish(undefined, callback.href); } catch { /* Ignore malformed callbacks. */ }
     };
     const abort = () => finish(Error('Login OAuth dibatalkan.'));
     const timer = setInterval(() => { if (popup.closed) finish(Error('Jendela login ditutup.')); }, 500);

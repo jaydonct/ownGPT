@@ -1,4 +1,5 @@
 import { ClientSwitch } from '../components/SDKPrimitives';
+import { publicAsset } from '../lib/publicAsset';
 import { updateAction, useAppUpdates } from './appUpdates';
 import { Group, Row } from './SettingsCard';
 import './updates.css';
@@ -14,7 +15,7 @@ export function MobileUpdates() {
     : { label: busy ? STATUS[state.phase] : 'Periksa pembaruan', run: () => updateAction('check') };
   return <section className="m-updates">
     <div className="m-update-hero" data-phase={state.phase}>
-      <img src="/supergpt-logo.png" alt=""/>
+      <img src={publicAsset('supergpt-logo.png')} alt=""/>
       <h2>ownGPT</h2>
       <p>{state.native ? 'Versi ' + (state.currentVersion || '—') : 'Preview browser'}</p>
       {state.native && <span className="m-update-status">{busy && <i aria-hidden="true"/>}{STATUS[state.phase]}{(state.phase === 'available' || state.phase === 'ready') && state.version ? ' · ' + state.version : ''}</span>}

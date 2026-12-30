@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { publicAsset } from '../lib/publicAsset';
 import { I } from '../desktop/Desktop';
 import { readJSON } from '../lib/chat';
 import { AttachmentMenu } from './AttachmentMenu';
@@ -14,8 +15,8 @@ function PersonalGlyph({name}:{name:string}){
  return <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M4 18h16"/></svg>;
 }
 function PIcon({name}:{name:string}){
- if(['edit','spaces','clock','library','plugin','dots','search','panel'].includes(name))return <svg data-personal-icon={name} viewBox="0 0 28 28" aria-hidden="true"><use href={'/personal-sidebar-icons.svg#personal-'+name}/></svg>;
- if(name==='logo')return <svg viewBox="0 0 32 32" aria-hidden="true"><use href="/personal-logo.svg#personal-logo"/></svg>;
+ if(['edit','spaces','clock','library','plugin','dots','search','panel'].includes(name))return <svg data-personal-icon={name} viewBox="0 0 28 28" aria-hidden="true"><use href={publicAsset('personal-sidebar-icons.svg#personal-'+name)}/></svg>;
+ if(name==='logo')return <svg viewBox="0 0 32 32" aria-hidden="true"><use href={publicAsset('personal-logo.svg#personal-logo')}/></svg>;
  if(name==='think')return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3C7 1 4 4 5 6c-4 0-4 6-2 7-2 3 0 7 3 7 1 3 5 2 5-1V5c0-1 0-2-1-2ZM14 3c3-2 6 1 5 3 4 0 4 6 2 7 2 3 0 7-3 7-1 3-5 2-5-1V5c0-1 0-2 1-2Z"/></svg>;
  return <I name={name}/>
 }
