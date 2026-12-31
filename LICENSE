@@ -19,11 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-ownGPT is based on SuperGPT (https://github.com/gabrieelibrahim/SuperGPT) by
-Gabriel Ibrahim, used and modified with the owner's direct permission.
-Interface icons partly use OpenAI Apps SDK UI
-(https://github.com/openai/apps-sdk-ui); see src/components/openai-icons/ for
-attribution.
