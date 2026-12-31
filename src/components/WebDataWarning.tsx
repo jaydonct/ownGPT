@@ -5,6 +5,24 @@ import { useState } from 'react';
 // app itself, so they never show this warning.
 const DISMISS_KEY = 'owngpt-web-data-warning-dismissed';
 
+const isWeb = () => typeof window !== 'undefined' && !('__TAURI_INTERNALS__' in window);
+
+// Permanent copy for Settings (above "My ownGPT"): no dismiss button, so it
+// stays visible even for people who instantly close the floating banner.
+export function WebDataNotice() {
+  if (!isWeb()) return null;
+  return (
+    <section className="m-setting-group">
+      <div className="m-setting-card">
+        <div className="own-web-notice" role="note">
+          <p>Chat &amp; pengaturan di versi web hanya tersimpan di browser ini dan bisa hilang jika data browser dibersihkan. Untuk data yang lebih aman, pakai aplikasi native atau export backup.</p>
+          <a href="https://github.com/jaydonct/ownGPT/releases" target="_blank" rel="noreferrer">Unduh aplikasi</a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function WebDataWarning() {
   const isWeb = typeof window !== 'undefined' && !('__TAURI_INTERNALS__' in window);
   const [dismissed, setDismissed] = useState(() => {

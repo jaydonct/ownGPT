@@ -18,3 +18,7 @@
 .own-web-warning-actions button{background:none;border:0;color:inherit;font-size:16px;line-height:1;cursor:pointer;padding:2px 4px;opacity:.75}
 .own-web-warning-actions button:hover{opacity:1}
 @media (max-width:640px){.own-web-warning{bottom:84px}}
+.own-web-notice{padding:16px 20px;font-size:14px;line-height:1.5}
+.own-web-notice p{margin:0 0 8px}
+.own-web-notice a{color:#6ea8fe;font-weight:600;text-decoration:none}
+.own-web-notice a:hover{text-decoration:underline}

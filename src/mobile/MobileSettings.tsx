@@ -14,6 +14,7 @@ import { TimeoutControls } from '../components/TimeoutControls';
 import { MobileLogs } from './MobileLogs';
 import { MobileUsage } from './MobileUsage';
 import { Group, Row } from './SettingsCard';
+import { WebDataNotice } from '../components/WebDataWarning';
 import { MainAiControls } from '../agent/MainAiControls';
 import { LanguageSelect } from '../i18n/LanguageSelect';
 import { language } from '../i18n/language';
@@ -60,6 +61,7 @@ export function MobileSettings(p: Props) {
     <header className="m-page-header" inert={signOut}><button aria-label={screen === 'root' ? 'Back to chat' : 'Back to Settings'} className="m-page-back" onClick={screen === 'root' ? p.onClose : page(screen === 'deviceLibrary' ? 'storage' : 'root')}><Icon name="arrow"/></button><h1>{names[screen]}</h1><span/></header>
     <div className="m-settings-body" key={screen} inert={signOut} aria-busy={prepared !== screen}>
     {prepared !== screen ? <MobileSettingsSkeleton screen={screen}/> : screen === 'root' ? <>
+      <WebDataNotice/>
       <Group title="ownGPT saya"><Row icon="personal" title="Personalisasi" onClick={page('personalization')}/><Row icon="memory" title="Memori" onClick={page('memory')}/><Row icon="settings-plugins" title="Plugin" onClick={p.onPlugins}/><Row icon="side-chat" title="Fitur AI" onClick={page('tools')}/></Group>
       <Group title="Akun"><Row icon="globe" title="Custom Endpoint" detail={p.provider || 'Lokal'} onClick={p.onEndpoint}><Icon name="down" size={14}/></Row><Row icon="side-chat" title="Langganan" detail="Dikelola penyedia" onClick={page('account')}/><Row icon="bars" title="Penggunaan dan batasan" onClick={page('usage')}/><Row icon="mail" title="Email" detail="Tidak digunakan"/><Row icon="phone" title="Nomor telepon" detail="Tidak digunakan"/></Group>
       <Group><Row icon="globe" title={language === 'id' ? 'Bahasa' : 'Language'}><LanguageSelect/></Row><Row icon="sun" title="Tampilan" detail={{ system: 'Sistem', light: 'Terang', dark: 'Gelap' }[s.theme]} onClick={page('appearance')}><Icon name="down" size={14}/></Row><Row icon="paint" title="Warna aksen" detail={s.accent === '#2b6bca' ? 'Biru' : 'Kustom'} onClick={page('accent')}><i className="m-accent-dot" style={{ background: s.accent }}/><Icon name="down" size={14}/></Row></Group>
