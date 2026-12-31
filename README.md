@@ -10,7 +10,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT license" />
-  <img src="https://img.shields.io/badge/version-0.3.0-blue.svg" alt="Version 0.3.0" />
+  <img src="https://img.shields.io/badge/version-0.3.1-blue.svg" alt="Version 0.3.1" />
   <img src="https://img.shields.io/badge/platforms-Web%20%7C%20Windows%20%7C%20macOS%20%7C%20iOS%20%7C%20Android-lightgrey.svg" alt="Web, Windows, macOS, iOS and Android" />
 </p>
 
