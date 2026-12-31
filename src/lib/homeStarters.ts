@@ -8,21 +8,21 @@ type Connected = { name: string; catalogId?: string; enabled: boolean };
 
 const pluginStarters: Record<string, { label: string; prompt: string }[]> = {
   gmail: workflow.starters,
-  'google-drive': [{ label: 'Drive → cari & ringkas file', prompt: 'Cari file di Google Drive tentang topik yang akan kusebut, lalu ringkas isinya beserta tautannya. Tanyakan topiknya dulu.' }],
-  'google-calendar': [{ label: 'Kalender → agenda minggu ini', prompt: 'Lihat Google Calendar-ku untuk minggu ini dan ringkas agenda, bentrok jadwal, dan waktu luang.' }],
-  'google-docs': [{ label: 'Docs → susun dokumen baru', prompt: 'Bantu susun dokumen baru di Google Docs. Tanyakan judul dan isi pokoknya dulu, lalu buat draf.' }],
-  'google-sheets': [{ label: 'Sheets → analisis data tabel', prompt: 'Baca spreadsheet Google Sheets yang akan kusebut dan ringkas temuan utamanya. Tanyakan file-nya dulu.' }],
-  github: [{ label: 'GitHub → ringkas PR & issue', prompt: 'Ringkas pull request dan issue terbuka di repositori GitHub yang akan kusebut. Tanyakan repositorinya dulu.' }],
-  notion: [{ label: 'Notion → cari catatan', prompt: 'Cari catatan di Notion tentang topik yang akan kusebut dan ringkas isinya. Tanyakan topiknya dulu.' }],
+  'google-drive': [{ label: 'Drive → cari & ringkas file', prompt: 'Search Google Drive for files about a topic I will name, then summarize the contents with links. Ask me for the topic first.' }],
+  'google-calendar': [{ label: 'Kalender → agenda minggu ini', prompt: 'Check my Google Calendar for this week and summarize my schedule, conflicts, and free time.' }],
+  'google-docs': [{ label: 'Docs → susun dokumen baru', prompt: 'Help me draft a new document in Google Docs. Ask me for the title and key points first, then create a draft.' }],
+  'google-sheets': [{ label: 'Sheets → analisis data tabel', prompt: 'Read a Google Sheets spreadsheet I will name and summarize its key findings. Ask me for the file first.' }],
+  github: [{ label: 'GitHub → ringkas PR & issue', prompt: 'Summarize open pull requests and issues in a GitHub repository I will name. Ask me for the repository first.' }],
+  notion: [{ label: 'Notion → cari catatan', prompt: 'Search Notion for notes about a topic I will name and summarize them. Ask me for the topic first.' }],
 };
 
 export const generalStarters: HomeStarter[] = [
-  { label: 'Ringkas teks panjang', prompt: 'Ringkas teks berikut menjadi poin penting, keputusan, dan langkah berikutnya:\n\n', icon: 'page' },
-  { label: 'Tulis email yang rapi', prompt: 'Bantu tulis email yang sopan dan jelas. Tanyakan penerima, tujuan, dan poin pentingnya dulu.', icon: 'edit' },
-  { label: 'Susun rencana minggu ini', prompt: 'Bantu susun rencana kerja minggu ini dengan prioritas yang jelas. Tanyakan daftar tugasku dulu.', icon: 'clock' },
-  { label: 'Jelaskan topik dengan sederhana', prompt: 'Jelaskan topik berikut dengan bahasa sederhana dan contoh sehari-hari: ', icon: 'bulb' },
-  { label: 'Tinjau dan perbaiki kode', prompt: 'Tinjau kode berikut, jelaskan kemungkinan bug, dan usulkan perbaikannya:\n\n', icon: 'terminal' },
-  { label: 'Ide konten media sosial', prompt: 'Beri 5 ide konten media sosial untuk topik berikut, lengkap dengan caption singkat: ', icon: 'comment' },
+  { label: 'Ringkas teks panjang', prompt: 'Summarize the following text into key points, decisions, and next steps:\n\n', icon: 'page' },
+  { label: 'Tulis email yang rapi', prompt: 'Help me write a polite, clear email. Ask me for the recipient, purpose, and key points first.', icon: 'edit' },
+  { label: 'Susun rencana minggu ini', prompt: 'Help me plan this week\'s work with clear priorities. Ask me for my task list first.', icon: 'clock' },
+  { label: 'Jelaskan topik dengan sederhana', prompt: 'Explain the following topic in simple language with everyday examples: ', icon: 'bulb' },
+  { label: 'Tinjau dan perbaiki kode', prompt: 'Review the following code, explain possible bugs, and suggest fixes:\n\n', icon: 'terminal' },
+  { label: 'Ide konten media sosial', prompt: 'Give me 5 social media content ideas for the following topic, with short captions: ', icon: 'comment' },
 ];
 
 function shuffled<T>(items: T[], seed: number): T[] {
