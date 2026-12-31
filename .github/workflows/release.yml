@@ -128,9 +128,17 @@ jobs:
       - run: npm ci
       - name: Generate app icons (blue logo)
         run: |
+          set -euo pipefail
           npx tauri icon public/app-icon.svg
-          cp -r src-tauri/icons/android/* src-tauri/gen/android/app/src/main/res/
-          rm -f src-tauri/gen/android/app/src/main/res/mipmap-*/ic_launcher_background.png src-tauri/gen/android/app/src/main/res/mipmap-*/ic_launcher_monochrome.png
+          # tauri icon writes Android icons directly into gen/android res
+          # when that project exists; otherwise into src-tauri/icons/android.
+          RES=src-tauri/gen/android/app/src/main/res
+          if [ -d src-tauri/icons/android ]; then
+            cp -r src-tauri/icons/android/* "$RES/"
+          fi
+          test -f "$RES/mipmap-xxxhdpi/ic_launcher.png"
+          rm -f "$RES"/mipmap-*/ic_launcher_background.png \
+                "$RES"/mipmap-*/ic_launcher_monochrome.png
       - name: Restore permanent release signing key
         env:
           KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
