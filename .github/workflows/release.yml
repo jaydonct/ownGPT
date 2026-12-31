@@ -3,6 +3,11 @@ name: Release builds
 # Manual only until the release config is restored.
 on:
   workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag
+        required: true
+        default: v0.3.0
 
 permissions:
   contents: write
@@ -95,8 +100,71 @@ jobs:
           path: ownGPT.ipa
           if-no-files-found: error
 
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: android-actions/setup-android@v3
+      - name: Install Android SDK packages
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0" "ndk;27.2.12479018"
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+      - run: npm ci
+      - name: Generate app icons (blue logo)
+        run: |
+          npx tauri icon public/app-icon.svg
+          cp -r src-tauri/icons/android/* src-tauri/gen/android/app/src/main/res/
+          rm -f src-tauri/gen/android/app/src/main/res/mipmap-*/ic_launcher_background.png src-tauri/gen/android/app/src/main/res/mipmap-*/ic_launcher_monochrome.png
+      - name: Restore permanent release signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          for v in KEYSTORE_BASE64 STORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+            if [ -z "${!v}" ]; then echo "::error::Missing GitHub secret for $v"; exit 1; fi
+          done
+          mkdir -p "$HOME/.supergpt/signing"
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$HOME/.supergpt/signing/release.keystore"
+          {
+            echo "storeFile=$HOME/.supergpt/signing/release.keystore"
+            echo "storePassword=$STORE_PASSWORD"
+            echo "keyAlias=$KEY_ALIAS"
+            echo "keyPassword=$KEY_PASSWORD"
+          } > "$HOME/.supergpt/signing/release.properties"
+      - name: Build Android release APK (arm64)
+        env:
+          NDK_HOME: ${{ env.ANDROID_HOME }}/ndk/27.2.12479018
+        run: npm run android:build
+      - name: Collect APK as SuperGPT.apk
+        run: |
+          set -euo pipefail
+          APK=$(find src-tauri/gen/android/app/build/outputs/apk -name '*.apk' | head -n 1)
+          if [ -z "$APK" ]; then echo 'No APK produced'; exit 1; fi
+          cp "$APK" SuperGPT.apk
+          ls -lh SuperGPT.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ownGPT-android
+          path: SuperGPT.apk
+          if-no-files-found: error
+
   release:
-    needs: [windows, macos, ios]
+    needs: [windows, macos, ios, android]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
@@ -108,26 +176,9 @@ jobs:
         run: |
           set -euo pipefail
           find artifacts -type f
-          TAG="$GITHUB_REF_NAME"
-          case "$TAG" in v*) ;; *) TAG="v0.1.0" ;; esac
+          TAG="${{ inputs.tag }}"
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber \
-              artifacts/ownGPT-windows/*.exe \
-              artifacts/ownGPT-macos/*.dmg \
-              artifacts/ownGPT-ios/ownGPT.ipa
+            gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber artifacts/ownGPT-windows/*.exe artifacts/ownGPT-macos/*.dmg artifacts/ownGPT-ios/ownGPT.ipa artifacts/ownGPT-android/SuperGPT.apk
             exit 0
           fi
-          gh release create "$TAG" \
-            --repo "$GITHUB_REPOSITORY" \
-            --target "$GITHUB_SHA" \
-            --title "ownGPT $TAG" \
-            --notes "ownGPT $TAG — BYOK AI chat client.
-
-          - **Windows**: installer .exe
-          - **macOS**: .dmg (unsigned — klik kanan → Open saat pertama kali)
-          - **iOS**: .ipa unsigned untuk sideload (AltStore/SideStore)
-
-          Bawa API key kamu sendiri; riwayat dan key tersimpan lokal di perangkat." \
-            artifacts/ownGPT-windows/*.exe \
-            artifacts/ownGPT-macos/*.dmg \
-            artifacts/ownGPT-ios/ownGPT.ipa
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "ownGPT $TAG" --notes "ownGPT $TAG BYOK AI chat client. Windows .exe, macOS .dmg unsigned, iOS .ipa unsigned sideload, Android SuperGPT.apk arm64 release-signed." artifacts/ownGPT-windows/*.exe artifacts/ownGPT-macos/*.dmg artifacts/ownGPT-ios/ownGPT.ipa artifacts/ownGPT-android/SuperGPT.apk
