@@ -2,7 +2,7 @@
 
 Checkpoint before changes: `3dd305e` (source baseline `73e1fa6`).
 
-The production package is `id.sakelar.client`, signed with a dedicated **SuperGPT Release** RSA-4096 key in a password-protected PKCS12 keystore. Public identity is pinned in `config/android-release-signing.json`; the certificate expires in March 2054. The private key/password are never committed.
+The production package is `id.sakelar.client`, signed with a dedicated **ownGPT Release** RSA-4096 key (alias `owngpt`) in a password-protected PKCS12 keystore. Public identity is pinned in `config/android-release-signing.json`; the certificate expires in May 2054. This key was created on 2026-12-31 to replace the inherited SuperGPT key, which was never handed over to Jaydon; no APK had ever been released with the old key, so no existing users are affected. In CI the keystore is restored from GitHub Secrets (`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`). The private key/password are never committed.
 
 ## Local files and recovery
 
