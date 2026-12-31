@@ -8,3 +8,13 @@
 .d-setup-primary::before{background:#2563eb!important;background-color:#2563eb!important;border-radius:14px!important}
 .d-setup-primary,.d-setup-primary *{color:#fff!important}
 }
+
+/* Web-only data-safety warning (never rendered in native builds). */
+.own-web-warning{position:fixed;right:12px;bottom:12px;z-index:9999;max-width:min(340px,calc(100vw - 24px));display:flex;gap:10px;align-items:flex-start;background:#1f1f1f;color:#efefef;border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:12px 14px;box-shadow:0 8px 28px rgba(0,0,0,.35);font-size:13px;line-height:1.45}
+.own-web-warning p{margin:0}
+.own-web-warning-actions{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none}
+.own-web-warning-actions a{color:#6ea8fe;font-weight:600;text-decoration:none;white-space:nowrap}
+.own-web-warning-actions a:hover{text-decoration:underline}
+.own-web-warning-actions button{background:none;border:0;color:inherit;font-size:16px;line-height:1;cursor:pointer;padding:2px 4px;opacity:.75}
+.own-web-warning-actions button:hover{opacity:1}
+@media (max-width:640px){.own-web-warning{bottom:84px}}
