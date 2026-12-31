@@ -160,7 +160,8 @@ jobs:
           } > "$HOME/.supergpt/signing/release.properties"
       - name: Build Android release APK (arm64)
         env:
-          NDK_HOME: ${{ env.ANDROID_HOME }}/ndk/27.2.12479018
+          ANDROID_HOME: /usr/local/lib/android/sdk
+          NDK_HOME: /usr/local/lib/android/sdk/ndk/27.2.12479018
         run: npm run android:build
       - name: Collect APK as SuperGPT.apk
         run: |
